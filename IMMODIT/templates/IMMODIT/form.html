@@ -1,0 +1,23 @@
+{% extends 'IMMODIT/base.html' %}
+
+{% block content %}
+<div class="hero-section">
+    <h1 class="hero-title">Questionnaire d’Audit</h1>
+    <p class="hero-subtitle">Répondez aux questions ci-dessous pour évaluer votre conformité.</p>
+</div>
+
+<div class="form-container">
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        {% for field in form %}
+            <div class="form-group">
+                {{ field.label_tag }}
+                {{ field }}
+                {{ field.errors }}
+            </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-primary">Envoyer le questionnaire</button>
+    </form>
+</div>
+{% endblock %}

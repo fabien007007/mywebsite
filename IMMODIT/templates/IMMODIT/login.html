@@ -1,0 +1,23 @@
+{% extends 'IMMODIT/base.html' %}
+
+{% block content %}
+<div class="hero-section">
+    <h1 class="hero-title">Connexion</h1>
+</div>
+
+<div class="form-container">
+    <form method="POST">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="username">Nom d’utilisateur</label>
+            <input id="username" name="username" type="text" placeholder="Votre nom d’utilisateur" required>
+        </div>
+        <div class="form-group">
+            <label for="password">Mot de passe</label>
+            <input id="password" name="password" type="password" placeholder="Votre mot de passe" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Se connecter</button>
+    </form>
+    <p>Pas encore inscrit ? <a href="{% url 'register' %}">Créer un compte</a></p>
+</div>
+{% endblock %}

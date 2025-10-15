@@ -1,0 +1,41 @@
+{% extends 'IMMODIT/base.html' %}
+
+{% block content %}
+<div class="hero-section">
+    <h1 class="hero-title">Audit Réglementaire Immobilier</h1>
+    <p class="hero-subtitle">
+        Évaluez votre conformité réglementaire en quelques clics. Notre système d'audit vous guide vers la mise aux normes complète de votre activité immobilière.
+    </p>
+    {% if user.is_authenticated %}
+        <a href="{% url 'user_form' %}" class="btn btn-primary">Commencer l'Audit</a>
+    {% else %}
+        <a href="{% url 'register' %}" class="btn btn-primary">Commencer Maintenant</a>
+    {% endif %}
+</div>
+
+<div class="features-grid">
+    <div class="feature-card">
+        <div class="feature-icon">📋</div>
+        <h3>Évaluation Complète</h3>
+        <p>Plus de 100 questions pour analyser tous les aspects de votre conformité réglementaire immobilière.</p>
+    </div>
+    
+    <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3>Score Personnalisé</h3>
+        <p>Obtenez un score détaillé avec identification précise des points d'amélioration prioritaires.</p>
+    </div>
+    
+    <div class="feature-card">
+        <div class="feature-icon">🔔</div>
+        <h3>Alertes Automatiques</h3>
+        <p>Recevez des notifications lors des mises à jour réglementaires qui vous concernent.</p>
+    </div>
+    
+    <div class="feature-card">
+        <div class="feature-icon">✅</div>
+        <h3>Mise aux Normes</h3>
+        <p>Plan d'action personnalisé pour une mise en conformité rapide et efficace.</p>
+    </div>
+</div>
+{% endblock %}
